@@ -1,0 +1,26 @@
+# The same bucket, table and queues as resources.tf (without point-in-time recovery), as a
+# CloudFormation stack. CloudFormation scores 32% in the v1.0.821 fidelity scores.
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  Receipts:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: m2c-cfn-receipts
+      VersioningConfiguration: { Status: Enabled }
+  Orders:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: m2c-cfn-orders
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+  Dlq:
+    Type: AWS::SQS::Queue
+    Properties: { QueueName: m2c-cfn-work-dlq }
+  Work:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: m2c-cfn-work
+      RedrivePolicy: { deadLetterTargetArn: !GetAtt Dlq.Arn, maxReceiveCount: 3 }
+Outputs:
+  QueueUrl: { Value: !Ref Work }

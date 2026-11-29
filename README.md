@@ -4,6 +4,12 @@ Code samples for blog posts on [my2cents.ai](https://my2cents.ai).
 
 ## Samples
 
+### [aws-emulator](./aws-emulator)
+
+AWS Emulator v1.0.821 in Docker on a Mac: 43 DynamoDB, S3 and SQS calls diffed against real AWS, what an unimplemented call returns, IAM inside the emulator, three isolated emulators side by side, a pytest suite with one emulator per session, and Terraform and CloudFormation against it.
+
+Blog post: [AWS Emulator: First Impressions, Checked Against Real AWS](https://my2cents.ai/deep-dive/aws-emulator)
+
 ### [gcp-sandboxes](./gcp-sandboxes)
 
 The Google Cloud Sandboxes series: hands-on tests of Google Cloud's sandboxes for untrusted and agent code, starting with Managed Agents in the Gemini API (`managed-agents/`): the sandbox, its egress proxy, credential injection and hooks, driven with `curl` and `jq`.
