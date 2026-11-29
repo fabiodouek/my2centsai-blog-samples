@@ -14,6 +14,8 @@ Scripts that run [AWS Emulator](https://docs.aws.amazon.com/emulator/latest/user
 
 Companion code for [AWS Emulator: First Impressions, Checked Against Real AWS](https://my2cents.ai/deep-dive/aws-emulator) on my2cents.ai. Every number in the post comes from these scripts, run on 2026-11-29 against emulator v1.0.821.
 
+Video walkthrough: https://youtu.be/lT93hGb1DZY
+
 ## Prerequisites
 
 - Docker. AWS publishes no image: `docker/Dockerfile` is the one from the user guide, with the Arm package for Apple silicon (use `aws-emulator-x86_64.rpm` on Intel). On Linux you can install the RPM or deb instead and skip Docker.
