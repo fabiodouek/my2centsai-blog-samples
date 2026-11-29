@@ -1,0 +1,12 @@
+[project]
+name = "aws-emulator-first-look"
+version = "0.1.0"
+description = "Companion code for the my2cents.ai AWS Emulator first-impressions post"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3==1.44.13",
+    "pytest==9.2.0",
+]
+
+[tool.setuptools]
+py-modules = ["common"]

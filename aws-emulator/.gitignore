@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+results/
+iac/*/.terraform/
+iac/*/.terraform.lock.hcl
+iac/*/terraform.tfstate*

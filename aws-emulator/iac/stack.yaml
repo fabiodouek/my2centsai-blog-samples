@@ -1,0 +1,26 @@
+# The same resources as main.tf, as a CloudFormation stack (CloudFormation is the emulator's
+# lowest-scoring service in the release's fidelity scores).
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  Receipts:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: m2c-cfn-receipts
+      VersioningConfiguration: { Status: Enabled }
+  Orders:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: m2c-cfn-orders
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{ AttributeName: pk, AttributeType: S }]
+      KeySchema: [{ AttributeName: pk, KeyType: HASH }]
+  Dlq:
+    Type: AWS::SQS::Queue
+    Properties: { QueueName: m2c-cfn-work-dlq }
+  Work:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: m2c-cfn-work
+      RedrivePolicy: { deadLetterTargetArn: !GetAtt Dlq.Arn, maxReceiveCount: 3 }
+Outputs:
+  QueueUrl: { Value: !Ref Work }
