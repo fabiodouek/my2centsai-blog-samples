@@ -1,5 +1,5 @@
-# The same resources as main.tf, as a CloudFormation stack (CloudFormation is the emulator's
-# lowest-scoring service in the release's fidelity scores).
+# The same bucket, table and queues as resources.tf (without point-in-time recovery), as a
+# CloudFormation stack. CloudFormation scores 32% in the v1.0.821 fidelity scores.
 AWSTemplateFormatVersion: "2010-09-09"
 Resources:
   Receipts:

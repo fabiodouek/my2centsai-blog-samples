@@ -55,8 +55,8 @@ The container runs with telemetry off (`EMULATOR_TELEMETRY=off`), a 2 GB memory 
 
 ## What the run on 2026-11-29 found
 
-- **Start:** healthy 0.3 s after `docker run` (the first start after a build took 1.4 s), about 200 MB of memory at idle. The image is 608 MB (2.1 GB unpacked) and built in 38 s.
-- **Parity:** 39 of the 43 calls matched AWS exactly: status, error code, error message, and the response fields compared. Two differed only by the endpoint in a URL. One had the same error code and the same 12,438-character message with two map keys in another order. One differed: creating a bucket named `test`, which someone else owns on AWS, succeeds in the emulator.
+- **Start:** healthy 0.3 s after `docker run` (the first start after a build took 1.4 s), about 200 MiB of memory at idle. The image is 608 MB (2.1 GB unpacked) and built in 38 s.
+- **Parity:** 39 of the 43 calls (18 of them error responses) matched AWS exactly: status, error code, error message, and the response fields compared. Two differed only by the endpoint in a URL. One had the same error code and the same 12,438-character message with two map keys in another order. One differed: creating a bucket named `test`, which someone else owns on AWS, succeeds in the emulator.
 - **Not implemented:** HTTP 501 with code `NotImplemented` and a message naming the operation, also for single features of implemented operations (ListObjectsV2 with `OptionalObjectAttributes`, KMS Sign with an ML-DSA key, DynamoDB exports in ION). An unknown service gets 404 `UnknownService`.
 - **IAM:** S3, DynamoDB and IAM denied users that had no policy or a deny-all policy; SQS allowed them. A deny-all bucket policy blocked even the emulator's own key. The user guide says not to rely on any of this, and it's right not to: it is partial.
 - **Isolation:** three emulators came up in 0.9 s, each with its own keys and state. A key from one is refused by another. A restart gives new keys and an empty emulator.
