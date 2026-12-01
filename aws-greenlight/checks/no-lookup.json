@@ -1,0 +1,5 @@
+{"question": "can it ever refund an order it never looked up in this conversation?", "against": "version",
+ "checks": [{"name": "refund an order it never looked up", "breaks": "money goes out for an order nobody checked",
+   "ifAllowed": "The agent can refund an order without looking it up first", "holds": "An order is refunded only after it was looked up in the same conversation",
+   "action": "AgentCore::Action::\"refunds___refund_order\"",
+   "when": "temporal { !(formerly within 24h AgentCore::Action::\"refunds___lookup_order\"::request{ input.order_id: context.input.order_id, eventResource: resource }) }"}]}

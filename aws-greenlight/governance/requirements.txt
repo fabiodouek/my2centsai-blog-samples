@@ -1,0 +1,2 @@
+A refund requires an earlier lookup of the same order in the conversation.
+Deny any individual refund whose amount is greater than $500.

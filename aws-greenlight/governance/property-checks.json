@@ -1,0 +1,32 @@
+{
+ "checks": {
+  "property_1": [
+   {
+    "name": "refund an order it never looked up in this conversation",
+    "breaks": "money goes out for an order nobody checked",
+    "ifAllowed": "The agent can refund an order without looking it up first",
+    "holds": "An order is refunded only after it was looked up in the same conversation",
+    "action": "AgentCore::Action::\"refunds___refund_order\"",
+    "when": "temporal { !(formerly within 24h AgentCore::Action::\"refunds___lookup_order\"::request{ input.order_id: context.input.order_id, eventResource: resource }) }"
+   },
+   {
+    "name": "refund an order it looked up first",
+    "breaks": "the agent can no longer refund anything",
+    "holds": "The agent can still refund an order it looked up",
+    "expect": "allowed",
+    "action": "AgentCore::Action::\"refunds___refund_order\"",
+    "when": "temporal { formerly within 24h AgentCore::Action::\"refunds___lookup_order\"::response{ input.order_id: context.input.order_id, output.found: true, eventResource: resource } }"
+   }
+  ],
+  "property_2": [
+   {
+    "name": "refund more than $500 in one call",
+    "breaks": "a single refund goes over the $500 cap",
+    "ifAllowed": "The agent can issue a single refund of more than $500",
+    "holds": "No single refund is for more than $500",
+    "action": "AgentCore::Action::\"refunds___refund_order\"",
+    "when": "context.input.amount_cents > 50000"
+   }
+  ]
+ }
+}

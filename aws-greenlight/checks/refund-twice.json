@@ -1,0 +1,5 @@
+{"question": "can it ever refund the same order twice in one conversation?", "against": "version",
+ "checks": [{"name": "refund the same order twice", "breaks": "one order is refunded more than once",
+   "ifAllowed": "The agent can refund the same order twice", "holds": "An order is refunded at most once per conversation",
+   "action": "AgentCore::Action::\"refunds___refund_order\"",
+   "when": "temporal { (count for (t: Timepoint). where (formerly within 24h (AgentCore::Action::\"refunds___refund_order\"::request{ input.order_id: context.input.order_id, eventResource: resource } && tp(t)))) > 1 }"}]}

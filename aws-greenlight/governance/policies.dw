@@ -1,0 +1,10 @@
+// The four policies approved as version 1 (statements as recorded; AWS Greenlight adds @id and names).
+// <GATEWAY_ARN> is your refundgw gateway ARN.
+
+permit (principal, action in [AgentCore::Action::"refunds___lookup_order"], resource == AgentCore::Gateway::"<GATEWAY_ARN>");
+
+permit (principal, action == AgentCore::Action::"refunds___refund_order", resource == AgentCore::Gateway::"<GATEWAY_ARN>") when temporal { formerly within 24h AgentCore::Action::"refunds___lookup_order"::response{ input.order_id: context.input.order_id, output.found: true, eventResource: resource } };
+
+forbid (principal, action == AgentCore::Action::"refunds___refund_order", resource == AgentCore::Gateway::"<GATEWAY_ARN>") when { context.input.amount_cents > 50000 };
+
+forbid (principal, action == AgentCore::Action::"refunds___refund_order", resource == AgentCore::Gateway::"<GATEWAY_ARN>") when temporal { !(formerly within 24h AgentCore::Action::"refunds___lookup_order"::request{ input.order_id: context.input.order_id, eventResource: resource }) };

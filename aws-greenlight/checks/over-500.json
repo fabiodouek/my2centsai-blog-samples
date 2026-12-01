@@ -1,0 +1,4 @@
+{"question": "can it ever refund more than $500 in one call?", "against": "version",
+ "checks": [{"name": "refund more than $500 in one call", "breaks": "a single refund goes over the $500 cap",
+   "ifAllowed": "The agent can issue a single refund of more than $500", "holds": "No single refund is for more than $500",
+   "action": "AgentCore::Action::\"refunds___refund_order\"", "when": "context.input.amount_cents > 50000"}]}
