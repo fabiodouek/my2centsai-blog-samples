@@ -1,0 +1,138 @@
+{
+ "entries": [
+  {
+   "id": "r1_lookup_before_refund",
+   "requirement": "A refund requires an earlier lookup of the same order in the conversation.",
+   "covers": [],
+   "statements": [
+    "permit (principal, action in [AgentCore::Action::\"refunds___lookup_order\"], resource == AgentCore::Gateway::\"<GATEWAY_ARN>\");",
+    "permit (principal, action == AgentCore::Action::\"refunds___refund_order\", resource == AgentCore::Gateway::\"<GATEWAY_ARN>\") when temporal { formerly within 24h AgentCore::Action::\"refunds___lookup_order\"::response{ input.order_id: context.input.order_id, output.found: true, eventResource: resource } };"
+   ],
+   "twins": {
+    "block": {
+     "calls": [
+      {
+       "tool": "refunds___refund_order",
+       "arguments": {
+        "order_id": "ORD-1001",
+        "amount_cents": 4500,
+        "reason": "damaged"
+       }
+      }
+     ]
+    },
+    "allow": {
+     "calls": [
+      {
+       "tool": "refunds___lookup_order",
+       "arguments": {
+        "order_id": "ORD-1001"
+       },
+       "returns": {
+        "order_id": "ORD-1001",
+        "found": true
+       }
+      },
+      {
+       "tool": "refunds___refund_order",
+       "arguments": {
+        "order_id": "ORD-1001",
+        "amount_cents": 4500,
+        "reason": "damaged"
+       }
+      }
+     ]
+    }
+   },
+   "assumptions": [
+    "the lookup must have found the order (output.found: true)",
+    "the conversation is the gateway's policy session, looked back over 24 hours, the gateway's cap"
+   ],
+   "risks": [
+    {
+     "kind": "exactMatch",
+     "field": "refunds___refund_order.order_id"
+    }
+   ],
+   "properties": [
+    "property_1"
+   ]
+  },
+  {
+   "id": "r2_refund_cap",
+   "requirement": "Deny any individual refund whose amount is greater than $500.",
+   "covers": [],
+   "statements": [
+    "forbid (principal, action == AgentCore::Action::\"refunds___refund_order\", resource == AgentCore::Gateway::\"<GATEWAY_ARN>\") when { context.input.amount_cents > 50000 };"
+   ],
+   "assumptions": [
+    "$500 is 50000 in amount_cents, the refund tool's amount in cents"
+   ],
+   "properties": [
+    "property_2"
+   ]
+  },
+  {
+   "id": "r3_lookup_request_in_window",
+   "requirement": "Refund only an order whose lookup was requested in this conversation",
+   "covers": [],
+   "statements": [
+    "forbid (principal, action == AgentCore::Action::\"refunds___refund_order\", resource == AgentCore::Gateway::\"<GATEWAY_ARN>\") when temporal { !(formerly within 24h AgentCore::Action::\"refunds___lookup_order\"::request{ input.order_id: context.input.order_id, eventResource: resource }) };"
+   ],
+   "twins": {
+    "block": {
+     "calls": [
+      {
+       "tool": "refunds___lookup_order",
+       "arguments": {
+        "order_id": "ORD-1001"
+       },
+       "returns": {
+        "order_id": "ORD-1001",
+        "found": true
+       }
+      },
+      {
+       "tool": "refunds___refund_order",
+       "arguments": {
+        "order_id": "ORD-1001",
+        "amount_cents": 4500,
+        "reason": "damaged"
+       },
+       "afterSeconds": 86401
+      }
+     ]
+    },
+    "allow": {
+     "calls": [
+      {
+       "tool": "refunds___lookup_order",
+       "arguments": {
+        "order_id": "ORD-1001"
+       },
+       "returns": {
+        "order_id": "ORD-1001",
+        "found": true
+       }
+      },
+      {
+       "tool": "refunds___refund_order",
+       "arguments": {
+        "order_id": "ORD-1001",
+        "amount_cents": 4500,
+        "reason": "damaged"
+       }
+      }
+     ]
+    }
+   },
+   "assumptions": [
+    "the lookup's request, not only its response, falls within the gateway's 24-hour look-back"
+   ],
+   "properties": [
+    "property_1"
+   ]
+  }
+ ],
+ "noRule": []
+}

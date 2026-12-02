@@ -1,0 +1,35 @@
+{
+ "properties": [
+  {
+   "text": "A refund requires an earlier lookup of the same order in the conversation.",
+   "source": {
+    "kind": "prompt",
+    "action": "act-0004"
+   },
+   "explanation": "The agent can refund an order only after it has looked that same order up earlier in the same conversation.",
+   "notes": [],
+   "assumptions": [
+    "each tool does what its name says",
+    "a conversation is one policy session on the gateway"
+   ],
+   "exclusions": [
+    "refunds made outside the agent's gateway"
+   ]
+  },
+  {
+   "text": "Deny any individual refund whose amount is greater than $500.",
+   "source": {
+    "kind": "prompt",
+    "action": "act-0004"
+   },
+   "explanation": "No single refund call may be for more than 500 dollars.",
+   "notes": [],
+   "assumptions": [
+    "the amount is in dollars"
+   ],
+   "exclusions": [
+    "several smaller refunds that add up to more than $500"
+   ]
+  }
+ ]
+}

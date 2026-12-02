@@ -4,6 +4,12 @@ Code samples for blog posts on [my2cents.ai](https://my2cents.ai).
 
 ## Samples
 
+### [aws-greenlight](./aws-greenlight)
+
+AWS Greenlight (preview) on AWS's refund sample agent: the five scripted scenarios through the AgentCore Gateway in log only and enforced, what observe says the policies would have denied, `check:` questions against the approved Dogwood policies, and the teardown. The requirements, properties and the four approved policies are in `governance/`.
+
+Blog post: [AWS Greenlight: First Impressions from the Preview](https://my2cents.ai/deep-dive/aws-greenlight)
+
 ### [aws-emulator](./aws-emulator)
 
 AWS Emulator v1.0.821 in Docker on a Mac: 43 DynamoDB, S3 and SQS calls diffed against real AWS, what an unimplemented call returns, IAM inside the emulator, three isolated emulators side by side, a pytest suite with one emulator per session, and Terraform and CloudFormation against it.
