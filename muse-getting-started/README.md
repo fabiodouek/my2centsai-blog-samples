@@ -3,6 +3,8 @@
 Companion material for the my2cents.ai post
 [Muse: First Impressions from a Beginner's First Day](https://www.my2cents.ai/deep-dive/muse-first-impressions/).
 
+Video walkthrough: https://youtu.be/dRKH0bG8HrY
+
 Muse is Meta's personal AI agent ([muse.ai](https://muse.ai/)). It has no public API or
 CLI, so there is no code to deploy here: this folder holds the copy-paste prompts I used,
 in order, and two checklists.
