@@ -8,7 +8,7 @@ DIR=${SAM3_DIR:-$HOME/sam3}
 [ -d "$DIR" ] || git clone -q https://github.com/facebookresearch/sam3.git "$DIR"
 git -C "$DIR" checkout -q "$SAM3_COMMIT"
 pip install -q -e "$DIR"
-# - setuptools 81 removed pkg_resources, which sam3/model_builder.py imports
+# - setuptools 82 removed pkg_resources, which sam3/model_builder.py imports
 # - pycocotools is imported by sam3 but not declared as a dependency
 pip install -q "setuptools<81" pycocotools einops psutil
 # for these tests: video decoding and encoding, drawing
