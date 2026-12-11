@@ -1,0 +1,22 @@
+[
+  {"image": "media/street.jpg", "prompt": "person", "kind": "baseline", "expect": "every pedestrian"},
+  {"image": "media/street.jpg", "prompt": "bicycle", "kind": "baseline", "expect": "any bicycle (I could not see one in the frame)"},
+  {"image": "media/street.jpg", "prompt": "traffic light", "kind": "baseline", "expect": "the signals over the crossing"},
+  {"image": "media/street.jpg", "prompt": "giraffe", "kind": "absent", "expect": "nothing"},
+  {"image": "media/street.jpg", "prompt": "fire hydrant", "kind": "absent", "expect": "nothing"},
+  {"image": "media/street.jpg", "prompt": "handbag", "kind": "small", "expect": "the bags carried in front"},
+  {"image": "media/street.jpg", "prompt": "adidas logo", "kind": "text", "expect": "the logo above the store entrance"},
+  {"image": "media/street.jpg", "prompt": "person in a blue shirt", "kind": "attribute", "expect": "the man on the right"},
+  {"image": "media/street.jpg", "prompt": "white car", "kind": "attribute", "expect": "the white car only"},
+  {"image": "media/street.jpg", "prompt": "person not carrying a bag", "kind": "negation", "expect": "pedestrians without bags"},
+  {"image": "media/street.jpg", "prompt": "the woman on the left", "kind": "relation", "expect": "one woman"},
+  {"image": "media/street.jpg", "prompt": "the man who is about to step onto the crosswalk", "kind": "long phrase", "expect": "one man"},
+  {"image": "media/street.jpg", "prompt": "the tallest building", "kind": "superlative", "expect": "one building"},
+  {"image": "media/hydrant.jpg", "prompt": "fire hydrant", "kind": "baseline", "expect": "the hydrant"},
+  {"image": "media/hydrant.jpg", "prompt": "snow", "kind": "stuff", "expect": "the snow"},
+  {"image": "media/hydrant.jpg", "prompt": "fire truck", "kind": "absent", "expect": "nothing"},
+  {"image": "media/converse.jpg", "prompt": "shoe", "kind": "baseline", "expect": "the sneakers"},
+  {"image": "media/converse.jpg", "prompt": "shoelace", "kind": "part", "expect": "the laces"},
+  {"image": "media/camera.jpg", "prompt": "camera", "kind": "baseline", "expect": "the camera"},
+  {"image": "media/camera.jpg", "prompt": "lens", "kind": "part", "expect": "the lens"}
+]
