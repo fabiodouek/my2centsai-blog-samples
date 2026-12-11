@@ -10,7 +10,7 @@ SAM 3 (Segment Anything Model 3) takes a short noun phrase such as `person` or `
 | `02_words_to_effects.py VIDEO RULE...` | Rules like `person=spotlight+outline` or `car=pixelate`: tracks each concept with SAM 3 and draws the effects (`blur`, `pixelate`, `tint`, `outline`, `trail`, `spotlight`) into a new MP4. |
 | `03_tracking_bench.py VIDEO` | Frames per second and peak GPU memory for SAM 3 and SAM 3.1 (Object Multiplex), with the tracker capped at 1, 4, 16 and 32 objects. |
 | `04_failure_modes.py` | The 20 prompts in `cases.json` (absent concepts, small objects, attributes, negation, relations, long phrases, parts) and what came back. |
-| `05_long_video.py VIDEO --mode M` | A long video four ways: `whole` (the default session), `evict` (drop each frame's outputs once read), `offload` (frames and state in CPU memory) and `chunks` (20-second pieces, each its own session). |
+| `05_long_video.py VIDEO --mode M` | A long video four ways: `whole` (the default session), `evict` (drop each frame's outputs once read), `offload` (evict, with the decoded frames kept in CPU memory) and `chunks` (20-second pieces, each its own session). |
 | `common.py` | Model loading, the tracking loop, timers and the two workarounds below. |
 | `sagemaker/run_job.py` | Runs any of the above as a SageMaker training job, for an AWS account with no EC2 GPU quota. |
 
