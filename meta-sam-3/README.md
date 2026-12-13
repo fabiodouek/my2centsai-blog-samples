@@ -2,6 +2,8 @@
 
 Companion code for [Meta SAM 3: Type a Word, Track Every Match, from the Playground to an L40S](https://my2cents.ai/deep-dive/meta-sam-3).
 
+Video walkthrough: https://youtu.be/e1pUFEJdcno
+
 SAM 3 (Segment Anything Model 3) takes a short noun phrase such as `person` or `yellow school bus` and returns a mask, a box, a score and an ID for every match in an image, then tracks them through a video. These scripts run Meta's open-source code on one NVIDIA GPU and measure what the post reports.
 
 | Script | What it does |
