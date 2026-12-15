@@ -4,6 +4,8 @@ Benchmark for the my2cents.ai deep dive [AWS CodeBuild on Lambda MicroVMs: Hands
 
 It runs the same real builds on CodeBuild's three kinds of compute (on-demand EC2, Lambda Event Function and the new Lambda MicroVM, launched on 14 December 2026), reads each build's phases, and prices each build with the list price and the billing rule of its mode.
 
+Video walkthrough: https://youtu.be/CiTQe3w_ocE
+
 ## What's here
 
 | File | What it does |
