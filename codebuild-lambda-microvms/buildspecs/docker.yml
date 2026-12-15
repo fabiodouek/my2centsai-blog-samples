@@ -1,0 +1,30 @@
+# Docker image build: a small Flask app on python:3.13-slim (from Amazon ECR Public), then one run of it.
+version: 0.2
+phases:
+  install:
+    commands:
+      - |
+        cat > /tmp/m2c-sampler.py <<'PY'
+        {{SAMPLER}}
+        PY
+        nohup python3 /tmp/m2c-sampler.py > /dev/null 2>&1 &
+  build:
+    commands:
+      - mkdir -p /tmp/app
+      - |
+        cat > /tmp/app/Dockerfile <<'EOF2'
+        FROM public.ecr.aws/docker/library/python:3.13-slim
+        RUN pip install --no-cache-dir --disable-pip-version-check --root-user-action=ignore "flask==3.1.*" "gunicorn==23.*"
+        COPY app.py /app/app.py
+        WORKDIR /app
+        CMD ["gunicorn", "-b", "0.0.0.0:8000", "app:app"]
+        EOF2
+        printf 'from flask import Flask\napp = Flask(__name__)\n\n@app.get("/")\ndef hello():\n    return "hello"\n' > /tmp/app/app.py
+      - docker build --quiet -t m2c-app /tmp/app
+      - docker run --rm m2c-app python -c "import flask; print('flask', flask.__version__)"
+  post_build:
+    commands:
+      - |
+        python3 - <<'PY'
+        {{SUMMARY}}
+        PY

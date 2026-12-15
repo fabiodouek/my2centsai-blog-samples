@@ -1,0 +1,21 @@
+# Parallel compile: CPython 3.13.11 from source, make -j with every vCPU the guest reports.
+version: 0.2
+phases:
+  install:
+    commands:
+      - |
+        cat > /tmp/m2c-sampler.py <<'PY'
+        {{SAMPLER}}
+        PY
+        nohup python3 /tmp/m2c-sampler.py > /dev/null 2>&1 &
+  build:
+    commands:
+      - cd /tmp && curl -sSfL https://www.python.org/ftp/python/3.13.11/Python-3.13.11.tgz | tar xz
+      - cd /tmp/Python-3.13.11 && ./configure --quiet > /dev/null
+      - echo "make -j$(nproc)" && make -j"$(nproc)" -s > /tmp/make.log 2>&1 && ./python -c "import sys; print('built', sys.version.split()[0])"
+  post_build:
+    commands:
+      - |
+        python3 - <<'PY'
+        {{SUMMARY}}
+        PY

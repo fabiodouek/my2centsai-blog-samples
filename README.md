@@ -4,6 +4,12 @@ Code samples for blog posts on [my2cents.ai](https://my2cents.ai).
 
 ## Samples
 
+### [codebuild-lambda-microvms](./codebuild-lambda-microvms)
+
+AWS CodeBuild on Lambda MicroVM compute against on-demand EC2 and Lambda compute: 180 real builds (unit tests, a Docker image build, a CPython compile) on seven compute types, timed from the build phases, priced from the list price with each mode's billing rule, with the use above a MicroVM's base sampled inside the build; ten builds at once; charts and cleanup.
+
+Blog post: [AWS CodeBuild on Lambda MicroVMs: Hands-On with Build Time and Cost vs EC2](https://my2cents.ai/deep-dive/codebuild-lambda-microvms)
+
 ### [aws-greenlight](./aws-greenlight)
 
 AWS Greenlight (preview) on AWS's refund sample agent: the five scripted scenarios through the AgentCore Gateway in log only and enforced, what observe says the policies would have denied, `check:` questions against the approved Dogwood policies, and the teardown. The requirements, properties and the four approved policies are in `governance/`.
