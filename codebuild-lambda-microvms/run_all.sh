@@ -1,7 +1,7 @@
 #!/bin/bash
 # The full matrix: 10 sequential builds per workload and config.
-# CodeBuild ran only 2 to 3 MicroVM builds at once in our account (the rest wait in QUEUED and
-# retry about every 60 s), so the MicroVM configs run in two streams; EC2 and Lambda run in parallel.
+# CodeBuild ran only 1 to 3 MicroVM builds at once in my account (it refused more start-build calls
+# for a while and kept others in QUEUED about 60 s), so the MicroVM configs run in two streams; EC2 and Lambda run in parallel.
 set -u
 PY=${PY:-python}
 RUNS=${RUNS:-10}

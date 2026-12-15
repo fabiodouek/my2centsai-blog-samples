@@ -236,9 +236,9 @@ def run(args):
 
 def burst(args):
     project = project_name(args.workload, args.config)
-    started = [start(project) for _ in range(args.builds)]
-    for b in wait([bid for bid, _ in started]):
-        show(record(b, args.workload, args.config, args.test or f"burst-{args.config}", 0.0))
+    started = dict(start(project) for _ in range(args.builds))   # build id -> seconds start-build was refused
+    for b in wait(list(started)):
+        show(record(b, args.workload, args.config, args.test or f"burst-{args.config}", started[b["id"]]))
 
 
 def pct(xs, q):
