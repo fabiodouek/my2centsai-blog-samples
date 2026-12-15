@@ -1,6 +1,7 @@
 """Benchmark CodeBuild on Lambda MicroVM compute against on-demand EC2 (and Lambda) compute.
 
   python bench.py setup                                  # role + one project per workload and config
+  python bench.py setup --workloads app                  # only the real-app projects
   python bench.py run quick --runs 10                    # 10 sequential builds per config, configs in parallel
   python bench.py run compile --runs 10 --configs mvm-1 mvm-2
   python bench.py burst quick --config mvm-2 --builds 10 # N builds started at once
@@ -36,6 +37,8 @@ ARM_IMAGE = "aws/codebuild/amazonlinux-aarch64-standard:3.0"
 X86_IMAGE = "aws/codebuild/amazonlinux-x86_64-standard:5.0"
 MICROVM_IMAGE = "aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.13"
 LAMBDA_IMAGE = "aws/codebuild/amazonlinux-aarch64-lambda-standard:python3.13"
+# The real app builds with Java: MicroVM images are one per runtime, the EC2 standard image has them all.
+IMAGE_OVERRIDES = {("app", "microvm"): "aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:corretto21"}
 
 # name: (mode, environment type, compute type, image, base vCPU, base GB, arch for EC2 pricing)
 CONFIGS = {
@@ -51,6 +54,7 @@ WORKLOADS = {   # workload: (privileged, configs it runs on)
     "quick":   (False, ["ec2-arm-s", "ec2-arm-m", "ec2-x86-s", "mvm-1", "mvm-2", "mvm-4", "lambda-4gb"]),
     "docker":  (True,  ["ec2-arm-s", "ec2-arm-m", "ec2-x86-s", "mvm-1", "mvm-2", "mvm-4"]),
     "compile": (False, ["ec2-arm-s", "ec2-arm-m", "mvm-1", "mvm-2", "mvm-4"]),
+    "app":     (False, ["ec2-arm-s", "ec2-arm-m", "mvm-1", "mvm-2", "mvm-4"]),
 }
 
 session = boto3.Session(region_name=os.environ.get("AWS_REGION", "us-east-1"))
@@ -100,9 +104,12 @@ def ensure_role():
 def setup(args):
     ensure_role()
     for workload, (privileged, configs) in WORKLOADS.items():
+        if args.workloads and workload not in args.workloads:
+            continue
         spec = render_buildspec(workload)
         for config in configs:
             mode, env_type, compute, image, vcpu, gb, _ = CONFIGS[config]
+            image = IMAGE_OVERRIDES.get((workload, mode), image)
             env = {"type": env_type, "image": image, "computeType": compute, "privilegedMode": privileged,
                    "environmentVariables": [{"name": "M2C_BASE_VCPU", "value": str(vcpu)},
                                             {"name": "M2C_BASE_GB", "value": str(gb)}]}
@@ -182,7 +189,7 @@ def record(build, workload, config, test, start_wait):
     from_prov = (build["endTime"] - phases["PROVISIONING"]["startTime"]).total_seconds() if "PROVISIONING" in phases else None
     lines = log_lines(build)
     usage = next((json.loads(l.split(" ", 1)[1]) for l in lines if l.startswith("M2C_USAGE ")), {})
-    result = next((l for l in reversed(lines) if any(w in l for w in ("passed", "flask ", "built "))), "")
+    result = next((l for l in reversed(lines) if any(w in l for w in ("passed", "flask ", "built ", "BUILD SUCCESS", "BUILD FAILURE"))), "")
     if mode == "ec2":
         cost, billed = pricing.ec2_cost(total, compute, arch)
         base_cost, burst_cost = cost, 0.0
@@ -269,7 +276,8 @@ def report(args):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("setup")
+    st = sub.add_parser("setup")
+    st.add_argument("--workloads", nargs="*", choices=WORKLOADS, help="only these (default: all)")
     r = sub.add_parser("run")
     r.add_argument("workload", choices=WORKLOADS)
     r.add_argument("--runs", type=int, default=10)

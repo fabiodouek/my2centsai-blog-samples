@@ -6,7 +6,7 @@ Code samples for blog posts on [my2cents.ai](https://my2cents.ai).
 
 ### [codebuild-lambda-microvms](./codebuild-lambda-microvms)
 
-AWS CodeBuild on Lambda MicroVM compute against on-demand EC2 and Lambda compute: 180 real builds (unit tests, a Docker image build, a CPython compile) on seven compute types, timed from the build phases, priced from the list price with each mode's billing rule, with the use above a MicroVM's base sampled inside the build; ten builds at once; charts and cleanup.
+AWS CodeBuild on Lambda MicroVM compute against on-demand EC2 and Lambda compute: 230 real builds (unit tests, a Docker image build, a CPython compile, a Spring PetClinic Maven build) on seven compute types, timed from the build phases, priced from the list price with each mode's billing rule, with the use above a MicroVM's base sampled inside the build; ten builds at once; charts and cleanup.
 
 Blog post: [AWS CodeBuild on Lambda MicroVMs: Hands-On with Build Time and Cost vs EC2](https://my2cents.ai/deep-dive/codebuild-lambda-microvms)
 

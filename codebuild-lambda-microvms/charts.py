@@ -2,7 +2,7 @@
 
   python charts.py <out dir>          # writes <name>-dark.png and <name>-light.png
 
-Only the 10-run matrix (tests named seq-<workload>) is charted; the demo and the
+Only the 10-run matrix (tests named seq-<workload>, the real app included) is charted; the demo and the
 concurrency bursts have their own tests in the file and are reported by bench.py.
 """
 import json
@@ -125,24 +125,44 @@ def chart_cost(data, out, theme):
     save(fig, out, "cost-per-build", theme)
 
 
-def chart_compile(data, out, theme):
+def chart_time_cost(data, out, theme, workload, name, title, offsets, xlim=None, ylim=None):
     t = THEMES[theme]
-    cs = [c for c in ORDER if ("compile", c) in data]
+    cs = [c for c in ORDER if (workload, c) in data]
     fig, ax = plt.subplots(figsize=(8, 4))
+    xs_all, ys_all = [], []
     for c in cs:
-        rs = data[("compile", c)]
+        rs = data[(workload, c)]
         x = med([r["total_s"] - (r["queued_s"] or 0) for r in rs])
         y = med([r["cost_usd"] for r in rs]) * 100
+        xs_all.append(x)
+        ys_all.append(y)
         ax.scatter([x], [y], s=110, color=COLOR[c], zorder=3)
-        dx, dy, ha = {"mvm-4": (-10, 10, "right"), "ec2-arm-m": (10, 10, "left"), "mvm-1": (10, -16, "left")}.get(c, (10, 6, "left"))
+        dx, dy, ha = offsets.get(c, (10, 6, "left"))
         ax.annotate(LABEL[c], (x, y), textcoords="offset points", xytext=(dx, dy), ha=ha, color=t["fg"], fontsize=8.5)
     ax.set_xlabel("build time without the queue, seconds (median of 10)")
     ax.set_ylabel("cents per build (median)")
     ax.grid(axis="y", color=t["grid"], linewidth=0.6)
-    ax.set_xlim(0, 175)
-    ax.set_ylim(0, 1.7)
-    style(ax, t, "Compiling CPython 3.13: time against cost (lower left is better)")
-    save(fig, out, "compile-time-cost", theme)
+    ax.set_xlim(*(xlim or (0, max(xs_all) * 1.3)))
+    ax.set_ylim(*(ylim or (0, max(ys_all) * 1.25)))
+    style(ax, t, title)
+    save(fig, out, name, theme)
+
+
+def chart_compile(data, out, theme):
+    chart_time_cost(data, out, theme, "compile", "compile-time-cost",
+                    "Compiling CPython 3.13: time against cost (lower left is better)",
+                    {"mvm-4": (-10, 10, "right"), "ec2-arm-m": (10, 10, "left"), "mvm-1": (10, -16, "left")},
+                    (0, 175), (0, 1.7))
+
+
+def chart_app(data, out, theme):
+    if not any(w == "app" for w, _ in data):
+        return
+    chart_time_cost(data, out, theme, "app", "app-time-cost",
+                    "Building Spring PetClinic: time against cost (lower left is better)",
+                    {"ec2-arm-s": (-10, -4, "right"), "ec2-arm-m": (-10, 6, "right"), "mvm-1": (10, -14, "left"),
+                     "mvm-2": (10, 4, "left"), "mvm-4": (-10, 6, "right")},
+                    (0, 95), (0, 1.35))
 
 
 def overheads(data):
@@ -189,5 +209,6 @@ if __name__ == "__main__":
         chart_start(data, out, theme)
         chart_cost(data, out, theme)
         chart_compile(data, out, theme)
+        chart_app(data, out, theme)
         chart_breakeven(data, out, theme)
     print("overhead seconds around BUILD:", {k: round(v, 1) for k, v in overheads(data).items()})
