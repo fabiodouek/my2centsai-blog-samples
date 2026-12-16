@@ -10,6 +10,12 @@ AWS CodeBuild on Lambda MicroVM compute against on-demand EC2 and Lambda compute
 
 Blog post: [AWS CodeBuild on Lambda MicroVMs: Hands-On with Build Time and Cost vs EC2](https://my2cents.ai/deep-dive/codebuild-lambda-microvms)
 
+### [meta-sam-3](./meta-sam-3)
+
+Meta SAM 3 and SAM 3.1 on one NVIDIA L40S, run as SageMaker training jobs: text prompts on a photo with timings, words turned into video effects with OpenCV, SAM 3 against SAM 3.1 from 1 to 32 tracked objects, where concept prompts break, and a 2-minute video whole and in chunks. `sagemaker/run_job.py` launches any script as a training job.
+
+Blog post: [Meta SAM 3: Type a Word, Track Every Match, from the Playground to an L40S](https://my2cents.ai/deep-dive/meta-sam-3)
+
 ### [aws-greenlight](./aws-greenlight)
 
 AWS Greenlight (preview) on AWS's refund sample agent: the five scripted scenarios through the AgentCore Gateway in log only and enforced, what observe says the policies would have denied, `check:` questions against the approved Dogwood policies, and the teardown. The requirements, properties and the four approved policies are in `governance/`.
