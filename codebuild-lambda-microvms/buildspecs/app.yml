@@ -1,0 +1,37 @@
+# Real app: Spring PetClinic (Java, Maven) at a pinned commit: download the dependencies, compile,
+# run the tests and package the jar. The two database integration tests need Docker (EC2 has a daemon by
+# default, MicroVM without privileged mode doesn't), so they are left out on every type, and Docker is hidden
+# so nothing else starts a container: every type runs the same tests.
+version: 0.2
+env:
+  variables:
+    PETCLINIC_SHA: 3be767b4d6ebde5e331302c546d31a3e6884737c
+    DOCKER_HOST: unix:///nonexistent.sock
+phases:
+  install:
+    commands:
+      - |
+        cat > /tmp/m2c-sampler.py <<'PY'
+        {{SAMPLER}}
+        PY
+        nohup python3 /tmp/m2c-sampler.py > /dev/null 2>&1 &
+  build:
+    commands:
+      - |
+        J=$(ls -d /usr/lib/jvm/java-21-amazon-corretto* 2>/dev/null | head -1)
+        if [ -n "$J" ]; then export JAVA_HOME="$J" PATH="$J/bin:$PATH"; fi
+        java -version 2>&1 | head -1
+        git init --quiet /tmp/app && cd /tmp/app
+        git fetch --quiet --depth 1 https://github.com/spring-projects/spring-petclinic.git "$PETCLINIC_SHA"
+        git -c advice.detachedHead=false checkout --quiet FETCH_HEAD
+        ./mvnw -B -ntp package -Dtest='!MySqlIntegrationTests,!PostgresIntegrationTests' -Dsurefire.failIfNoSpecifiedTests=false > /tmp/mvn.log 2>&1; rc=$?
+        grep -E "Tests run: [0-9]+, Failures" /tmp/mvn.log | tail -1
+        grep -E "BUILD (SUCCESS|FAILURE)" /tmp/mvn.log | tail -1
+        [ $rc -eq 0 ] || tail -40 /tmp/mvn.log
+        exit $rc
+  post_build:
+    commands:
+      - |
+        python3 - <<'PY'
+        {{SUMMARY}}
+        PY

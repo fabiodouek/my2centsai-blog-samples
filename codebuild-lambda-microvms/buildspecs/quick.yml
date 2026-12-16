@@ -1,0 +1,22 @@
+# Short build: the click test suite (about 2,400 tests).
+version: 0.2
+phases:
+  install:
+    commands:
+      - |
+        cat > /tmp/m2c-sampler.py <<'PY'
+        {{SAMPLER}}
+        PY
+        nohup python3 /tmp/m2c-sampler.py > /dev/null 2>&1 &
+  build:
+    commands:
+      - git -c advice.detachedHead=false clone --quiet --depth 1 --branch 8.5.1 https://github.com/pallets/click.git /tmp/click
+      - python3 -m venv /tmp/venv
+      - /tmp/venv/bin/pip install --quiet --disable-pip-version-check /tmp/click pytest
+      - cd /tmp/click && /tmp/venv/bin/python -m pytest -q -p no:cacheprovider tests | tail -1
+  post_build:
+    commands:
+      - |
+        python3 - <<'PY'
+        {{SUMMARY}}
+        PY

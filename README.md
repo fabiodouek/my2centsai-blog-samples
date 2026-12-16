@@ -4,6 +4,12 @@ Code samples for blog posts on [my2cents.ai](https://my2cents.ai).
 
 ## Samples
 
+### [codebuild-lambda-microvms](./codebuild-lambda-microvms)
+
+AWS CodeBuild on Lambda MicroVM compute against on-demand EC2 and Lambda compute: 230 real builds (unit tests, a Docker image build, a CPython compile, a Spring PetClinic Maven build) on seven compute types, timed from the build phases, priced from the list price with each mode's billing rule, with the use above a MicroVM's base sampled inside the build; ten builds at once; charts and cleanup.
+
+Blog post: [AWS CodeBuild on Lambda MicroVMs: Hands-On with Build Time and Cost vs EC2](https://my2cents.ai/deep-dive/codebuild-lambda-microvms)
+
 ### [meta-sam-3](./meta-sam-3)
 
 Meta SAM 3 and SAM 3.1 on one NVIDIA L40S, run as SageMaker training jobs: text prompts on a photo with timings, words turned into video effects with OpenCV, SAM 3 against SAM 3.1 from 1 to 32 tracked objects, where concept prompts break, and a 2-minute video whole and in chunks. `sagemaker/run_job.py` launches any script as a training job.

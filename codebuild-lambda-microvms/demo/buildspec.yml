@@ -1,0 +1,8 @@
+version: 0.2
+phases:
+  build:
+    commands:
+      - git -c advice.detachedHead=false clone --quiet --depth 1 --branch 8.5.1 https://github.com/pallets/click.git
+      - cd click
+      - python3 -m pip install --quiet --root-user-action=ignore --disable-pip-version-check . pytest
+      - python3 -m pytest -q tests | tail -2

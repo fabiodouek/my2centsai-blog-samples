@@ -1,0 +1,2 @@
+boto3>=1.42
+matplotlib>=3.9
